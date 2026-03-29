@@ -1,0 +1,4 @@
+# Install after core requirements for LSTM + CNN training:
+#   pip install -r requirements.txt -r requirements-tensorflow.txt
+
+tensorflow>=2.15.0

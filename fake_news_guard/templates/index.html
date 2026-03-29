@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fake News Guard</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="hero">
+    <p class="eyebrow">Production-style ML + API</p>
+    <h1>Fake News Guard</h1>
+    <p class="lede">
+      Score articles from raw text, screenshots, or documents. Backend: FastAPI, scikit-learn / TensorFlow, OCR via Tesseract.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="tab-text">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="text" type="button" role="tab" aria-selected="true">Text</button>
+        <button class="tab" data-tab="image" type="button" role="tab" aria-selected="false">Image</button>
+        <button class="tab" data-tab="file" type="button" role="tab" aria-selected="false">File</button>
+      </div>
+
+      <div id="panel-text" class="panel active" role="tabpanel">
+        <h2 id="tab-text" class="sr-only">Text input</h2>
+        <label class="field">
+          <span>Title (optional)</span>
+          <input type="text" id="news-title" placeholder="Headline" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Article / post</span>
+          <textarea id="news-text" rows="8" placeholder="Paste news text here…"></textarea>
+        </label>
+        <button type="button" class="btn primary" id="btn-text">Analyze text</button>
+      </div>
+
+      <div id="panel-image" class="panel" role="tabpanel" hidden>
+        <h2 class="sr-only">Image upload</h2>
+        <label class="dropzone" id="drop-image">
+          <input type="file" id="file-image" accept="image/*" hidden />
+          <span class="dz-title">Drop a screenshot or tap to upload</span>
+          <span class="dz-hint">PNG, JPG, WebP — OCR extracts readable text</span>
+        </label>
+        <button type="button" class="btn primary" id="btn-image">Analyze image</button>
+      </div>
+
+      <div id="panel-file" class="panel" role="tabpanel" hidden>
+        <h2 class="sr-only">File upload</h2>
+        <label class="dropzone" id="drop-file">
+          <input type="file" id="file-doc" accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp" hidden />
+          <span class="dz-title">PDF, DOCX, TXT, or image</span>
+          <span class="dz-hint">Text is extracted server-side (OCR for scans)</span>
+        </label>
+        <button type="button" class="btn primary" id="btn-file">Analyze file</button>
+      </div>
+    </section>
+
+    <section class="card result-card" aria-live="polite">
+      <h2>Result</h2>
+      <div id="result-empty" class="empty-state">
+        Run an analysis to see label, confidence, and modality metadata.
+      </div>
+      <div id="result-body" class="hidden">
+        <div class="verdict" id="verdict-label">—</div>
+        <div class="confidence">
+          <span>Confidence</span>
+          <strong id="verdict-confidence">0%</strong>
+        </div>
+        <dl class="meta">
+          <div><dt>P(FAKE)</dt><dd id="prob-fake">—</dd></div>
+          <div><dt>Source</dt><dd id="result-source">—</dd></div>
+        </dl>
+        <pre class="json-out" id="result-detail">{ }</pre>
+      </div>
+      <p class="error hidden" id="result-error"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>API docs: <a href="/docs">/docs</a></span>
+    <span>Health: <a href="/api/v1/health">/api/v1/health</a></span>
+  </footer>
+
+  <script src="/static/js/app.js" type="module"></script>
+</body>
+</html>
